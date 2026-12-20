@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Game Hub</title>
+<meta name="description" content="A hub of browser games that adapt to your hardware.">
+<meta name="theme-color" content="#070a16">
+<link rel="stylesheet" href="hub.css">
+<script type="module" src="hub.js"></script>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>AI Game Hub</a>
+    <p class="sub">Browser games that use your GPU when you have one.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="device" aria-labelledby="dev-h">
+    <h2 id="dev-h">Your device</h2>
+    <div id="device-summary" class="summary">Detecting…</div>
+    <ul id="device-chips" class="chips"></ul>
+    <p class="note">Games adapt to this machine: they use WebGPU or WebGL2 when available and fall back to slower software paths on weak hardware. Everything still runs, just slower. Append <code>?quality=high|mid|low</code> to a game URL to override.</p>
+  </section>
+
+  <section aria-labelledby="games-h">
+    <div class="toolbar">
+      <h2 id="games-h">Games</h2>
+      <input id="search" type="search" placeholder="Search games…" aria-label="Search games">
+    </div>
+    <div id="tag-filters" class="filters" role="group" aria-label="Filter by tag"></div>
+    <div id="grid" class="grid" aria-live="polite"></div>
+    <p id="empty" class="empty" hidden>No games match.</p>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">Want to add a game? Create <code>games/&lt;id&gt;/index.html</code> and add it to <code>games.json</code>. See <a href="README.md">README</a>.</div>
+</footer>
+<noscript><p class="wrap">JavaScript is required.</p></noscript>
+</body>
+</html>

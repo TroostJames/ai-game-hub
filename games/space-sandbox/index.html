@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Pixel Cosmos — Space Sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">
+  <a class="back" href="../../index.html" title="Back to the game hub">&#9664; Hub</a>
+  <div id="title">PIXEL COSMOS</div>
+  <div id="stats"></div>
+  <canvas id="radar" width="190" height="190"></canvas>
+  <div id="slowmo" hidden></div>
+  <div id="paused" hidden>PAUSED &middot; P to resume</div>
+  <div id="toast"></div>
+  <div id="toolbar"></div>
+  <div id="hint">WASD fly &middot; mouse aim &middot; LMB / RMB use tool &middot; 1&ndash;6 tools &middot; wheel zoom &middot; hold F warp &middot; <b>H</b> help</div>
+  <div id="help" hidden>
+    <h2>Pixel Cosmos</h2>
+    <p>Everything is made of pixels. Gravity pulls loose matter into clumps, clumps into asteroids and planets &mdash;
+      pile on enough mass and a star ignites; overfeed a star (or hit it with a Nova torpedo) and it goes supernova.</p>
+    <div class="cols">
+      <div>
+        <h3>Flight</h3>
+        <ul>
+          <li><kbd>W</kbd> thrust &middot; <kbd>S</kbd> brake/reverse</li>
+          <li><kbd>A</kbd>/<kbd>D</kbd> strafe &middot; <kbd>Shift</kbd> boost &times;6</li>
+          <li>Hold <kbd>F</kbd> warp drive (release to drop out)</li>
+          <li><kbd>X</kbd> flight assist (hold station near bodies)</li>
+          <li>Mouse wheel zoom &middot; <kbd>P</kbd> pause &middot; <kbd>Tab</kbd> hide UI</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tools <small>(LMB / RMB)</small></h3>
+        <ul>
+          <li><kbd>1</kbd> Blaster / scatter shot</li>
+          <li><kbd>2</kbd> Disintegrator / tractor beam</li>
+          <li><kbd>3</kbd> Matter cannon / wide build spray &middot; <kbd>Q</kbd>/<kbd>E</kbd> material</li>
+          <li><kbd>4</kbd> Gravity well / repulsor</li>
+          <li><kbd>5</kbd> Spawner / spawn in orbit &middot; <kbd>[</kbd>/<kbd>]</kbd> size</li>
+          <li><kbd>6</kbd> Nova torpedo (supernova a star!)</li>
+          <li><kbd>Ctrl</kbd>+wheel cycles tools</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tip">Tip: shred an asteroid with the disintegrator, then use the gravity well to pack the dust into a new world.
+      Add <code>?renderer=2d</code> or <code>?quality=low|mid|high</code> to the URL to change rendering.</p>
+    <p class="close">Press <kbd>H</kbd> to close</p>
+  </div>
+  <div id="fatal" hidden></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

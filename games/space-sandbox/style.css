@@ -1,0 +1,55 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #02030a; color: #cfe0ff;
+  font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; }
+#game { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: crosshair; touch-action: none; }
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hud > * { position: absolute; }
+body.noui #hud > *:not(#paused) { display: none; }
+.back { pointer-events: auto; top: 10px; left: 12px; color: #9cc3ff; text-decoration: none; font-weight: 600;
+  background: rgba(10, 18, 40, 0.65); border: 1px solid rgba(120, 170, 255, 0.25); padding: 4px 10px; border-radius: 6px; }
+.back:hover { background: rgba(30, 50, 100, 0.8); color: #fff; }
+#title { top: 13px; left: 84px; letter-spacing: 0.32em; font-weight: 700; font-size: 12px; color: rgba(200, 220, 255, 0.75); }
+#stats { top: 44px; left: 12px; font: 11.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #b9cbe8; background: rgba(6, 10, 24, 0.55); padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(120, 170, 255, 0.12);
+  text-shadow: 0 1px 2px #000; }
+#stats b { color: #8fd3ff; }
+#stats .warp { color: #9fe0ff; font-weight: 700; }
+#radar { top: 10px; right: 10px; width: 190px; height: 190px; }
+#slowmo { top: 12px; left: 50%; transform: translateX(-50%); color: #ffcf7a; background: rgba(40, 24, 0, 0.6);
+  border: 1px solid rgba(255, 190, 90, 0.4); padding: 3px 12px; border-radius: 12px; font-weight: 600; font-size: 12px; letter-spacing: 0.06em; }
+#paused { top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 22px; font-weight: 700; letter-spacing: 0.2em; color: #fff; text-shadow: 0 2px 8px #000; }
+#toast { top: 56px; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.25s; background: rgba(10, 20, 45, 0.8);
+  padding: 4px 14px; border-radius: 12px; border: 1px solid rgba(120, 170, 255, 0.3); }
+#toast.on { opacity: 1; }
+#toolbar { bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; pointer-events: auto; }
+.tool { font: inherit; color: #b8c8e6; background: rgba(8, 14, 32, 0.72); border: 1px solid rgba(120, 170, 255, 0.2);
+  border-radius: 8px; padding: 5px 10px 4px; min-width: 92px; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.tool .k { font-size: 10px; color: #6d84ad; }
+.tool .n { font-weight: 600; font-size: 12px; }
+.tool .s { font-size: 10px; color: #8fd3ff; min-height: 12px; }
+.tool:hover { border-color: rgba(140, 190, 255, 0.5); }
+.tool.on { color: #fff; border-color: #79b8ff; background: rgba(30, 60, 120, 0.75); box-shadow: 0 0 12px rgba(90, 160, 255, 0.45); }
+#hint { bottom: 80px; left: 50%; transform: translateX(-50%); color: #d9e6ff; background: rgba(6, 10, 24, 0.6);
+  padding: 5px 14px; border-radius: 14px; white-space: nowrap; transition: opacity 1.2s; font-size: 12.5px; }
+#hint.gone { opacity: 0; }
+#help { top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(720px, 92vw); max-height: 86vh; overflow: auto;
+  background: rgba(6, 12, 30, 0.92); border: 1px solid rgba(120, 170, 255, 0.35); border-radius: 12px; padding: 18px 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); pointer-events: auto; }
+#help[hidden], #slowmo[hidden], #paused[hidden], #fatal[hidden] { display: none; }
+#help h2 { margin: 0 0 6px; letter-spacing: 0.2em; color: #fff; }
+#help h3 { margin: 10px 0 4px; color: #8fd3ff; font-size: 14px; }
+#help ul { margin: 0; padding-left: 18px; }
+#help li { margin: 3px 0; }
+#help .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+#help .tip { color: #a9b8d6; font-size: 12px; }
+#help .close { text-align: center; color: #7f93b8; margin-bottom: 0; }
+kbd { display: inline-block; min-width: 14px; text-align: center; padding: 0 4px; border-radius: 4px; border: 1px solid rgba(160, 190, 255, 0.4);
+  background: rgba(40, 60, 110, 0.5); font: 11px ui-monospace, monospace; color: #fff; }
+code { color: #ffd38a; }
+#fatal { top: 50%; left: 50%; transform: translate(-50%, -50%); background: #300; color: #fcc; padding: 12px 18px; border-radius: 8px; }
+@media (max-width: 760px) {
+  .tool { min-width: 0; padding: 4px 6px; }
+  .tool .n { font-size: 10px; }
+  #radar { width: 120px; height: 120px; }
+  #stats { font-size: 10px; }
+  #hint { white-space: normal; width: 90vw; text-align: center; }
+}

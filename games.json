@@ -1,0 +1,28 @@
+[
+  {
+    "id": "space-sandbox",
+    "title": "Pixel Cosmos",
+    "tagline": "Fly a craft through endless space, build and shatter asteroids, planets and stars pixel by pixel.",
+    "path": "games/space-sandbox/index.html",
+    "thumbnail": "games/space-sandbox/thumb.png",
+    "tags": [
+      "sandbox",
+      "physics",
+      "space"
+    ],
+    "tech": [
+      "WebGL2",
+      "Canvas2D fallback"
+    ],
+    "status": "alpha",
+    "requires": {
+      "input": [
+        "keyboard",
+        "mouse"
+      ]
+    },
+    "platforms": [
+      "desktop"
+    ]
+  }
+]
